@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is This Enough?</title>
+  <meta name="description" content="Paste your assignment text and find out if it is enough.">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title-row">
+        <h1>Is This Enough?</h1>
+        <button type="button" id="theme" class="theme-toggle" aria-label="Toggle dark theme">🌙</button>
+      </div>
+      <p class="lede">Select your context. Paste your assignment. Receive an answer.</p>
+    </header>
+
+    <section class="pickers">
+      <div class="picker">
+        <label for="block">Block</label>
+        <select id="block">
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+        </select>
+      </div>
+      <div class="picker">
+        <label for="ilo">ILO</label>
+        <select id="ilo">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+      <div class="picker">
+        <label for="lecturer">Lecturer</label>
+        <select id="lecturer">
+          <option value="Luca">Luca</option>
+          <option value="Bert">Bert</option>
+          <option value="Wouter">Wouter</option>
+          <option value="Bojan">Bojan</option>
+        </select>
+      </div>
+    </section>
+
+    <label for="text" class="visually-hidden">Assignment text</label>
+    <textarea id="text" placeholder="Paste your assignment text here." autofocus></textarea>
+
+    <section class="result" aria-live="polite">
+      <p class="verdict-label">The verdict</p>
+      <p id="verdict" class="verdict">Paste something first.</p>
+
+      <div class="meter" aria-hidden="true">
+        <div class="bar">
+          <span class="seg s1"></span>
+          <span class="seg s2"></span>
+          <span class="seg s3"></span>
+          <span class="seg s4"></span>
+          <span class="seg s5"></span>
+          <span id="marker" class="marker" hidden></span>
+        </div>
+        <div class="ticks">
+          <span>Absolutely<br>Not Enough</span>
+          <span>Not<br>Enough</span>
+          <span>Enough</span>
+          <span>Too<br>Enough</span>
+          <span>Way Too<br>Enough</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="assess">
+      <button type="button" id="assess" class="assess-btn">Auto Assess</button>
+      <div class="assess-output" aria-live="polite">
+        <p class="verdict-label">Grade</p>
+        <p id="assess-idle" class="assess-idle">Not yet assessed.</p>
+        <div id="assess-progress" class="assess-progress" hidden>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <p id="assess-status" class="assess-status"></p>
+        </div>
+        <p id="grade" class="grade" hidden></p>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
